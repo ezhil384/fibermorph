@@ -205,3 +205,30 @@ class TestClassifyShape:
     def test_flattened_classified_correctly(self):
         result = classify_shape(self._flattened_features())
         assert result in {"Flattened", "Elliptical"}
+
+
+# ---------------------------------------------------------------------------
+# Units of the µm columns
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("res", [1.0, 4.25, 2.0])
+def test_radial_and_axis_columns_are_in_micrometres(res):
+    """A 40 µm circle and a 60 x 30 µm ellipse drawn at `res` px/µm."""
+    h = w = int(200 * res)
+    circle = np.zeros((h, w), np.uint8)
+    rr, cc = sk_draw.disk((h / 2, w / 2), 20 * res)
+    circle[rr, cc] = 255
+    f = extract_features_from_array(circle, resolution_mu=res)
+    assert f["radial_mean_mu"] == pytest.approx(20, rel=0.06)
+    assert f["radial_min_mu"] <= f["radial_mean_mu"] <= f["radial_max_mu"]
+    assert f["min_mu"] == pytest.approx(40, rel=0.03)
+    assert f["max_mu"] == pytest.approx(40, rel=0.03)
+
+    ellipse = np.zeros((h, w), np.uint8)
+    rr, cc = sk_draw.ellipse(h / 2, w / 2, 15 * res, 30 * res)
+    ellipse[rr, cc] = 255
+    f = extract_features_from_array(ellipse, resolution_mu=res)
+    assert f["min_mu"] == pytest.approx(30, rel=0.03)
+    assert f["max_mu"] == pytest.approx(60, rel=0.03)
+    assert f["radial_min_mu"] == pytest.approx(15, rel=0.08)
+    assert f["radial_max_mu"] == pytest.approx(30, rel=0.08)

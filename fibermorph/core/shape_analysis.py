@@ -152,12 +152,12 @@ def compute_radial_profile(
     else:
         asymmetry_index = 0.0
 
-    rm = resolution_mu
+    rm = resolution_mu   # px per µm, so px / rm = µm
     return {
-        "radial_mean_mu":  float(radial_dists.mean()) * rm,
-        "radial_std_mu":   float(radial_dists.std())  * rm,
-        "radial_min_mu":   float(radial_dists.min())  * rm,
-        "radial_max_mu":   float(radial_dists.max())  * rm,
+        "radial_mean_mu":  float(radial_dists.mean()) / rm,
+        "radial_std_mu":   float(radial_dists.std())  / rm,
+        "radial_min_mu":   float(radial_dists.min())  / rm,
+        "radial_max_mu":   float(radial_dists.max())  / rm,
         "radial_cv":       float(radial_dists.std()) / (float(radial_dists.mean()) + 1e-10),
         "n_radial_peaks":  int(len(peaks)),
         "asymmetry_index": float(asymmetry_index),
@@ -224,6 +224,10 @@ def extract_features_from_array(
         "convexity":       float(convexity),
         "aspect_ratio":    float(aspect_ratio),
         "eccentricity":    float(eccentricity),
+        # Minor and major axis of the equivalent ellipse: fibermorph's original
+        # "min" and "max" diameter (Lasisi et al. 2021), in µm.
+        "min_mu":          float(props.minor_axis_length) / resolution_mu,
+        "max_mu":          float(props.major_axis_length) / resolution_mu,
         "orientation_deg": orientation_deg,
     }
     feat.update(rad)

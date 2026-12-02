@@ -249,7 +249,7 @@ New section flags:
 - `--use-sam2` — enable SAM2 segmentation (requires GPU + SAM2 installed; falls back to watershed automatically)
 - `--sam2-checkpoint PATH` — path to SAM2 `.pt` weights file
 - `--sam2-cfg PATH` — path to SAM2 model config YAML (optional; uses bundled default)
-- `--extended-features` — adds EFD (40 coefficients), Hu moments (7), radial profile (7 metrics), `shape_class`
+- `--extended-features` — adds EFD (40 coefficients), Hu moments (7), radial profile (7 metrics; `radial_*_mu` in µm), the minor and major axis of the equivalent ellipse (`min_mu`, `max_mu`, in µm: the original fibermorph min/max diameter), `shape_class`
 - `--resolution_mu_units {px_per_um,um_per_px}` — interpret `--resolution_mu` as pixels-per-micron (default) or microns-per-pixel (e.g. a 0.18 scale)
 
 ## Install the package

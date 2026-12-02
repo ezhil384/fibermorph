@@ -213,6 +213,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pipeline now emits a single per-image table.
 
 ### Fixed
+- **Radial-profile columns are now in µm.** `radial_mean_mu`, `radial_std_mu`, `radial_min_mu` and
+  `radial_max_mu` were the pixel distance *multiplied* by the resolution instead of divided, so at
+  4.25 px/µm they were 18.06× too large (a 40 µm circle reported a mean radius of about 360 instead of 20).
+  Values from earlier v2.0 builds can be corrected by dividing by the square of the resolution used
+  (18.0625 at 4.25 px/µm). The dimensionless radial columns (`radial_cv`, `n_radial_peaks`,
+  `asymmetry_index`) and `shape_class` were not affected.
+- **`--extended-features` output now includes the minor and major axis lengths** (`min_mu`, `max_mu`, in µm),
+  fibermorph's original min/max diameter, which the extended output had dropped.
 - **The GUI no longer crashes on large curvature images.** Analyzing a 20-megapixel scan needs about
   4.5 GB of memory at its peak (in the ridge filter), so on a login node (4 GiB cap), a small Slurm job or a
   hosted app the process was killed with `Killed` or a connection timeout. Before each curvature image the GUI
